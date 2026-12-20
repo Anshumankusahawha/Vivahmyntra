@@ -1,0 +1,14 @@
+# Server-specific Git Ignore Rules
+node_modules/
+.env
+.env.*
+!.env.example
+logs/
+*.log
+npm-debug.log*
+uploads/*
+!uploads/.gitkeep
+dist/
+build/
+.cache/
+coverage/

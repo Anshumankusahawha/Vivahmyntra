@@ -1,26 +1,102 @@
-# Logs
-logs
-*.log
+# ==============================================================================
+# VivahMyntra Master Git Ignore Rules
+# ==============================================================================
 
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+.pnp
+.pnp.js
+
+# Environment Variables & Secrets (CRITICAL)
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Production Builds & Distribution
+dist/
+dist-ssr/
+build/
+client/dist/
+client/dist-ssr/
+client/build/
+server/dist/
+server/build/
+
+# Cache directories
+.cache/
+.vite/
+client/.vite/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# Test Coverage & Reports
+coverage/
+client/coverage/
+server/coverage/
+.nyc_output/
+
+# Logs & Debugging
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# User Uploads (Keep folder structure with .gitkeep, ignore runtime uploads)
+server/uploads/*
+!server/uploads/.gitkeep
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Database Backups & Dumps
+*.sql
+*.sqlite
+*.dump
+*.rdb
+dump/
+data/dump/
+
+# Private Certificates & Security Keys
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+
+# OS Generated Files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDE & Editor Directories
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.sublime-project
+*.sublime-workspace
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-.vite
+
+# Temporary & Swap Files
+*.tmp
+*.temp
+*~

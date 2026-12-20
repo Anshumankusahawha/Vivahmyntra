@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --color-royal-maroon: #641B2E;
+  --color-deep-burgundy: #3B101D;
+  --color-antique-gold: #C9A45C;
+  --color-gold-hover: #b8924b;
+  --color-warm-ivory: #FFF8ED;
+  --color-champagne: #E8D5B5;
+  --color-dark-text: #252126;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #252126;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+.font-heading {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Touch-friendly target utility (layered so responsive display utilities like md:hidden still win) */
+@layer components {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Hide scrollbar for clean horizontal swipe on mobile */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- TRADITIONAL MOTIFS & DECORATIVE DIVIDERS --- */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 1.5rem auto;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 140px;
+  background: linear-gradient(90deg, transparent, #C9A45C, transparent);
+}
+
+.mandala-pattern {
+  background-color: #FFF8ED;
+  background-image: radial-gradient(#C9A45C 0.65px, transparent 0.65px), radial-gradient(#C9A45C 0.65px, #FFF8ED 0.65px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+  opacity: 0.4;
+}
+
+.mandap-arch {
+  border-radius: 2.25rem 2.25rem 1.25rem 1.25rem;
+}
+
+/* Subtle transitions only, no excessive bounce/pulse */
+.transition-subtle {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Safe viewport padding for mobile devices with notches */
+@supports (padding: max(0px)) {
+  .safe-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Prevent mobile iOS zoom on input focus */
+@media screen and (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  /* Hide entire application layout except printable receipt modals */
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-receipt-modal,
+  #printable-receipt-modal *,
+  #booking-detail-modal-card,
+  #booking-detail-modal-card * {
+    visibility: visible;
+  }
+
+  #printable-receipt-modal,
+  #booking-detail-modal-card {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

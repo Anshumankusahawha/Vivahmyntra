@@ -1,33 +1,25 @@
 {
-  "name": "vivah",
+  "name": "vivahmyntra",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "description": "VivahMyntra - Premier Wedding Services & Marketplace Platform",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "client": "npm run dev --prefix client",
+    "client:build": "npm run build --prefix client",
+    "client:preview": "npm run preview --prefix client",
+    "server": "npm run dev --prefix server",
+    "server:start": "npm run start --prefix server",
+    "install:all": "npm install --prefix client && npm install --prefix server"
   },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.2",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-icons": "^5.6.0",
-    "react-router-dom": "^7.18.1",
-    "recharts": "^3.10.1",
-    "swiper": "^14.0.1",
-    "tailwindcss": "^4.3.2"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.4",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^9.39.4",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.4.0",
-    "vite": "^8.0.1"
-  }
+  "keywords": [
+    "wedding",
+    "marketplace",
+    "react",
+    "express",
+    "mongodb",
+    "vivahmyntra",
+    "razorpay"
+  ],
+  "author": "VivahMyntra Team",
+  "license": "ISC"
 }
