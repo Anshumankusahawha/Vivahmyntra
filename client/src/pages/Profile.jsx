@@ -426,16 +426,17 @@ const Profile = () => {
 
       {/* Edit Profile Modal */}
       {editModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-8 shadow-2xl relative border border-[#E8D5B5]/60 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-8 shadow-2xl relative border border-[#E8D5B5]/60 max-h-[90vh] overflow-y-auto my-auto">
             <button
               onClick={() => setEditModalOpen(false)}
-              className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-subtle cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-subtle cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+              aria-label="Close edit profile modal"
             >
               <FaTimes className="text-lg" />
             </button>
 
-            <h3 className="text-xl font-bold font-heading text-[#3B101D] mb-1">Edit Account Profile</h3>
+            <h3 className="text-xl font-bold font-heading text-[#3B101D] mb-1 pr-10">Edit Account Profile</h3>
             <p className="text-xs text-[#252126]/70 mb-6">Update your contact information.</p>
 
             <form onSubmit={handleEditSubmit} className="space-y-4">
@@ -507,18 +508,18 @@ const Profile = () => {
                 />
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-3">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-[#E8D5B5] text-[#252126]/70 hover:bg-[#FFF8ED] text-sm font-semibold transition-subtle cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E8D5B5] text-[#252126]/70 hover:bg-[#FFF8ED] text-sm font-semibold transition-subtle cursor-pointer min-h-[44px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="px-6 py-2.5 rounded-xl bg-[#641B2E] hover:bg-[#3B101D] text-white text-sm font-bold flex items-center gap-2 transition-subtle shadow-md disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl bg-[#641B2E] hover:bg-[#3B101D] text-white text-sm font-bold flex items-center gap-2 transition-subtle shadow-md disabled:opacity-50 cursor-pointer min-h-[44px]"
                 >
                   <FaSave className="text-[#C9A45C]" /> {savingProfile ? "Saving..." : "Save Changes"}
                 </button>

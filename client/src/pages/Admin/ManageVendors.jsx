@@ -568,8 +568,8 @@ const ManageVendors = () => {
 
       {/* 4. VENDOR INSPECT & VERIFICATION MODAL */}
       {inspectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[92vh] overflow-y-auto">
             {inspectLoading || !inspectVendor ? (
               <div className="py-16 text-center text-slate-400 text-sm">
                 <FaClock className="text-3xl text-slate-300 mx-auto mb-2 animate-spin" />
@@ -578,9 +578,9 @@ const ManageVendors = () => {
             ) : (
               <div>
                 {/* Modal Header */}
-                <div className="flex items-start justify-between border-b border-slate-100 pb-4 mb-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span className="text-[10px] font-black uppercase text-[#641B2E] bg-[#FFF8ED] px-2.5 py-0.5 rounded-full border border-[#C9A45C]/30">
                         {inspectVendor.category || "Wedding Business"}
                       </span>
@@ -596,15 +596,16 @@ const ManageVendors = () => {
                         Status: {inspectVendor.vendorStatus || inspectVendor.verificationStatus}
                       </span>
                     </div>
-                    <h3 className="text-xl font-heading font-black text-slate-900">
+                    <h3 className="text-lg sm:text-xl font-heading font-black text-slate-900 break-words">
                       {inspectVendor.businessName || inspectVendor.name}
                     </h3>
-                    <p className="text-xs text-slate-500 font-medium">Owner: {inspectVendor.name} • {inspectVendor.email}</p>
+                    <p className="text-xs text-slate-500 font-medium break-words">Owner: {inspectVendor.name} • {inspectVendor.email}</p>
                   </div>
 
                   <button
                     onClick={() => setInspectModalOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer"
+                    className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer shrink-0"
+                    aria-label="Close modal"
                   >
                     <FaTimes />
                   </button>
@@ -733,21 +734,21 @@ const ManageVendors = () => {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={() => setInspectModalOpen(false)}
-                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer"
+                    className="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer min-h-[40px]"
                   >
                     Close
                   </button>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <button
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleVerificationChange(inspectVendor._id, "Rejected", rejectionInput)}
-                      className="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-md shadow-rose-200 transition cursor-pointer"
+                      className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md shadow-rose-200 transition cursor-pointer min-h-[40px]"
                     >
                       Reject Vendor
                     </button>
@@ -756,7 +757,7 @@ const ManageVendors = () => {
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleVerificationChange(inspectVendor._id, "Approved")}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-xs shadow-md shadow-emerald-200 transition cursor-pointer"
+                      className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-md shadow-emerald-200 transition cursor-pointer min-h-[40px]"
                     >
                       ✓ Approve Vendor
                     </button>
@@ -770,8 +771,8 @@ const ManageVendors = () => {
 
       {/* 5. BLOCK VENDOR MODAL */}
       {blockModalVendor && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[92vh] overflow-y-auto">
             <h3 className="text-lg font-black text-rose-700 flex items-center gap-2">
               <FaBan /> Block Vendor Account
             </h3>

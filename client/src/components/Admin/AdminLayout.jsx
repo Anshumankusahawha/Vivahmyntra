@@ -16,29 +16,31 @@ const AdminLayout = ({
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       {/* Main Content Area (offset by sidebar width on desktop) */}
-      <div className="lg:pl-64 flex flex-col flex-1">
+      <div className="lg:pl-64 flex flex-col flex-1 min-w-0">
         {/* Top Navbar */}
-        <header className="h-16 bg-white border-b border-[#E8D5B5]/60 sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <header className="h-16 bg-white border-b border-[#E8D5B5]/60 sticky top-0 z-30 px-3.5 sm:px-6 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
+              type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-[#3B101D] hover:bg-[#FFF8ED] transition-subtle cursor-pointer"
+              className="lg:hidden p-2 rounded-xl text-[#3B101D] hover:bg-[#FFF8ED] transition-subtle cursor-pointer touch-target shrink-0"
               title="Open Navigation"
+              aria-label="Open Navigation"
             >
               <FaBars className="text-lg" />
             </button>
 
-            <div>
-              <h1 className="text-base sm:text-lg font-bold font-heading text-[#3B101D] tracking-tight leading-tight">
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-lg font-bold font-heading text-[#3B101D] tracking-tight leading-tight truncate">
                 {title}
               </h1>
-              <p className="text-[11px] text-[#252126]/60 font-medium hidden sm:block">
+              <p className="text-[11px] text-[#252126]/60 font-medium hidden sm:block truncate">
                 {subtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/"
               target="_blank"

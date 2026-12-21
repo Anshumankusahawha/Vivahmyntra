@@ -243,50 +243,50 @@ const BookingRequests = () => {
 
         <button
           onClick={() => setIsOfflineModalOpen(true)}
-          className="bg-[#C9A45C] hover:bg-[#B8924B] text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-subtle shadow-md flex items-center gap-2 shrink-0 cursor-pointer"
+          className="w-full sm:w-auto justify-center bg-[#C9A45C] hover:bg-[#B8924B] text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-subtle shadow-md flex items-center gap-2 shrink-0 cursor-pointer min-h-[44px]"
         >
           <FaPlus /> + Block Date (Offline)
         </button>
       </div>
 
       {/* 2. STATS OVERVIEW CARDS */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 font-body">
-        <div className="bg-white p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider">Total Bookings</p>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-6 font-body">
+        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider leading-tight">Total Bookings</p>
             <p className="text-xl sm:text-2xl font-bold font-heading text-[#3B101D] mt-0.5">{totalCount}</p>
           </div>
-          <span className="p-3 bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 rounded-xl text-lg">
+          <span className="p-2 sm:p-3 bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 rounded-xl text-base sm:text-lg self-start sm:self-auto shrink-0">
             <FaCalendarCheck />
           </span>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider">Pending Action</p>
+        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider leading-tight">Pending Action</p>
             <p className="text-xl sm:text-2xl font-bold font-heading text-amber-600 mt-0.5">{pendingCount}</p>
           </div>
-          <span className="p-3 bg-amber-50 text-amber-600 border border-amber-200 rounded-xl text-lg">
+          <span className="p-2 sm:p-3 bg-amber-50 text-amber-600 border border-amber-200 rounded-xl text-base sm:text-lg self-start sm:self-auto shrink-0">
             <FaClock />
           </span>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider">Accepted / Confirmed</p>
+        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider leading-tight">Accepted / Confirmed</p>
             <p className="text-xl sm:text-2xl font-bold font-heading text-emerald-700 mt-0.5">{acceptedCount}</p>
           </div>
-          <span className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-lg">
+          <span className="p-2 sm:p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-base sm:text-lg self-start sm:self-auto shrink-0">
             <FaCheckCircle />
           </span>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider">Advance Paid</p>
+        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E8D5B5]/60 shadow-xs flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold text-[#252126]/60 uppercase tracking-wider leading-tight">Advance Paid</p>
             <p className="text-xl sm:text-2xl font-bold font-heading text-[#641B2E] mt-0.5">{advancePaidCount}</p>
           </div>
-          <span className="p-3 bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 rounded-xl text-lg">
+          <span className="p-2 sm:p-3 bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 rounded-xl text-base sm:text-lg self-start sm:self-auto shrink-0">
             <FaCreditCard />
           </span>
         </div>

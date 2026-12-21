@@ -61,20 +61,20 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-xs lg:hidden"
           aria-hidden="true"
         />
       )}
 
       {/* Sidebar Drawer / Fixed Desktop Sidebar */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 bg-[#3B101D] text-white shadow-xl flex flex-col justify-between shrink-0 font-body border-r border-[#641B2E] transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-[60] w-72 max-w-[85vw] bg-[#3B101D] text-white shadow-xl flex flex-col shrink-0 font-body border-r border-[#641B2E] transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div>
+        <div className="flex flex-col flex-1 min-h-0">
           {/* Vendor Logo Header */}
-          <div className="p-4 sm:p-5 border-b border-[#641B2E]/80 bg-[#250811]/40 flex items-center justify-between">
+          <div className="p-4 sm:p-5 border-b border-[#641B2E]/80 bg-[#250811]/40 flex items-center justify-between shrink-0">
             <div>
               <Link
                 to="/vendor/dashboard"
@@ -102,7 +102,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
           </div>
 
           {/* Sidebar Navigation */}
-          <nav className="mt-4 sm:mt-5 space-y-1 px-3 overflow-y-auto max-h-[calc(100vh-160px)]">
+          <nav className="mt-4 sm:mt-5 space-y-1 px-3 overflow-y-auto flex-1 min-h-0 pb-4">
             {navItems.map((item) => {
               const isActive = item.path.includes("#")
                 ? location.pathname + location.hash === item.path

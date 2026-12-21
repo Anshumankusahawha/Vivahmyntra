@@ -112,7 +112,7 @@ const OfflineBookingModal = ({ isOpen, onClose, onSuccess, initialBooking = null
     : "";
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[60] flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
       <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-8 shadow-2xl border border-stone-200 relative my-auto max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-100 pb-3.5 sm:pb-4 mb-4 sm:mb-6">
@@ -225,7 +225,7 @@ const OfflineBookingModal = ({ isOpen, onClose, onSuccess, initialBooking = null
                     className="w-full p-2.5 rounded-xl border border-stone-200 bg-white text-xs focus:outline-none focus:border-[#641B2E]"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-bold text-stone-600 mb-1">Phone (Optional)</label>
                     <input
@@ -252,18 +252,18 @@ const OfflineBookingModal = ({ isOpen, onClose, onSuccess, initialBooking = null
           </div>
 
           {/* Submit Action Buttons */}
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-stone-100">
+          <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 border-t border-stone-100">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-700 font-bold text-xs hover:bg-stone-100 transition cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-stone-200 text-stone-700 font-bold text-xs hover:bg-stone-100 transition cursor-pointer min-h-[44px]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || !eventDate}
-              className="px-6 py-3 rounded-xl bg-[#641B2E] hover:bg-[#3B101D] text-white font-black text-xs shadow-xs transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#641B2E] hover:bg-[#3B101D] text-white font-black text-xs shadow-xs transition disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               <FaLock />
               {submitting ? "Saving Blocked Date..." : initialBooking ? "Update Blocked Date" : "🔒 Mark Date as Booked"}

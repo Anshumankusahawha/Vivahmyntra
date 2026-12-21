@@ -43,12 +43,13 @@ const PaymentReceiptModal = ({ booking, payment, onClose }) => {
   const paymentMethod = payment?.paymentMethod || "UPI QR Code (Manual Verification)";
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
+    <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
       <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-8 shadow-2xl relative border border-gray-100 my-auto max-h-[92vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition print:hidden cursor-pointer"
+          className="absolute top-3 right-3 sm:top-6 sm:right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition print:hidden cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+          aria-label="Close payment receipt modal"
         >
           <FaTimes className="text-xl" />
         </button>
@@ -56,7 +57,7 @@ const PaymentReceiptModal = ({ booking, payment, onClose }) => {
         {/* Printable Area */}
         <div ref={receiptRef} className="print:p-6 space-y-5 sm:space-y-6">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-200 pb-4 sm:pb-6 gap-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-200 pb-4 sm:pb-6 gap-3 pr-10">
             <div>
               <Logo size="md" showTagline={true} />
               <p className="text-[11px] sm:text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">
@@ -126,83 +127,86 @@ const PaymentReceiptModal = ({ booking, payment, onClose }) => {
 
           {/* Financial Breakdown Table */}
           <div className="border border-gray-200 rounded-2xl overflow-hidden mb-6">
-            <div className="bg-gray-100 px-5 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider grid grid-cols-3">
+            <div className="hidden sm:grid bg-gray-100 px-5 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider grid-cols-3">
               <span>Payment Details</span>
               <span className="text-center">Type</span>
               <span className="text-right">Amount</span>
             </div>
+            <div className="sm:hidden bg-gray-100 px-3.5 py-2.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+              Payment Breakdown
+            </div>
 
-            <div className="divide-y divide-gray-100 text-sm">
-              <div className="px-5 py-3.5 grid grid-cols-3 items-center">
-                <div>
-                  <span className="font-bold text-gray-900 block">{booking?.service?.title || "Wedding Service"}</span>
+            <div className="divide-y divide-gray-100 text-xs sm:text-sm">
+              <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 sm:gap-2">
+                <div className="min-w-0 flex-1">
+                  <span className="font-bold text-gray-900 block break-words">{booking?.service?.title || "Wedding Service"}</span>
                   <span className="text-[11px] text-gray-500">Base Package</span>
                 </div>
-                <span className="text-center text-xs font-semibold text-gray-500">Base Price</span>
-                <span className="text-right font-bold text-gray-900">₹{Number(booking?.basePrice || booking?.service?.price || 0).toLocaleString("en-IN")}</span>
+                <span className="hidden sm:inline text-center text-xs font-semibold text-gray-500">Base Price</span>
+                <span className="sm:text-right font-bold text-gray-900 shrink-0">₹{Number(booking?.basePrice || booking?.service?.price || 0).toLocaleString("en-IN")}</span>
               </div>
 
               {booking?.selectedOptions && booking.selectedOptions.length > 0 && (
-                <div className="px-5 py-3 bg-[#FFF8ED]/60 space-y-1.5">
+                <div className="px-3.5 sm:px-5 py-3 bg-[#FFF8ED]/60 space-y-1.5">
                   <span className="text-[10px] font-bold text-[#641B2E] uppercase tracking-wider block">Selected Add-on Options:</span>
                   {booking.selectedOptions.map((opt, idx) => (
-                    <div key={idx} className="flex justify-between items-center text-xs text-gray-700 pl-2 border-l-2 border-[#C9A45C]">
-                      <span>✓ {opt.name}</span>
-                      <span className="font-bold text-[#641B2E]">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
+                    <div key={idx} className="flex justify-between items-center gap-2 text-xs text-gray-700 pl-2 border-l-2 border-[#C9A45C]">
+                      <span className="min-w-0 break-words">✓ {opt.name}</span>
+                      <span className="font-bold text-[#641B2E] shrink-0">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
                     </div>
                   ))}
                 </div>
               )}
 
-              <div className="px-5 py-3 grid grid-cols-3 items-center bg-gray-50 font-bold text-gray-900">
+              <div className="px-3.5 sm:px-5 py-3 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 bg-gray-50 font-bold text-gray-900">
                 <span>Final Service Total</span>
-                <span className="text-center text-xs font-bold text-gray-500">Calculated</span>
-                <span className="text-right text-[#641B2E] text-base">₹{Number(totalAmount).toLocaleString("en-IN")}</span>
+                <span className="hidden sm:inline text-center text-xs font-bold text-gray-500">Calculated</span>
+                <span className="sm:text-right text-[#641B2E] text-sm sm:text-base shrink-0">₹{Number(totalAmount).toLocaleString("en-IN")}</span>
               </div>
 
               {hasCoupon && (
                 <>
-                  <div className="px-5 py-3 grid grid-cols-3 items-center bg-white">
+                  <div className="px-3.5 sm:px-5 py-3 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 bg-white">
                     <div>
                       <span className="font-semibold text-gray-800">Original Advance Amount</span>
                       <span className="text-[11px] text-gray-500 block">Before coupon discount</span>
                     </div>
-                    <span className="text-center text-xs font-semibold text-gray-500">Advance</span>
-                    <span className="text-right font-bold text-gray-800">₹{Number(originalAdvanceAmount).toLocaleString("en-IN")}</span>
+                    <span className="hidden sm:inline text-center text-xs font-semibold text-gray-500">Advance</span>
+                    <span className="sm:text-right font-bold text-gray-800 shrink-0">₹{Number(originalAdvanceAmount).toLocaleString("en-IN")}</span>
                   </div>
-                  <div className="px-5 py-3 grid grid-cols-3 items-center bg-emerald-50/40">
+                  <div className="px-3.5 sm:px-5 py-3 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 bg-emerald-50/40">
                     <div>
                       <span className="font-bold text-emerald-800">Coupon Discount ({couponCode})</span>
                       <span className="text-[11px] text-emerald-600 block">Applied to advance only</span>
                     </div>
-                    <span className="text-center text-[10px] font-bold text-emerald-800 uppercase bg-emerald-100 px-2 py-0.5 rounded-full justify-self-center">
+                    <span className="hidden sm:inline-block text-center text-[10px] font-bold text-emerald-800 uppercase bg-emerald-100 px-2 py-0.5 rounded-full justify-self-center">
                       {couponStatus}
                     </span>
-                    <span className="text-right font-bold text-emerald-700">−₹{Number(couponDiscount).toLocaleString("en-IN")}</span>
+                    <span className="sm:text-right font-bold text-emerald-700 shrink-0">−₹{Number(couponDiscount).toLocaleString("en-IN")}</span>
                   </div>
                 </>
               )}
 
-              <div className="px-5 py-3.5 grid grid-cols-3 items-center bg-emerald-50/50">
+              <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 bg-emerald-50/50">
                 <div>
                   <span className="font-extrabold text-emerald-700">Advance Paid Online</span>
-                  <span className="text-xs text-emerald-600 block">Via UPI QR (Verified)</span>
+                  <span className="text-[11px] sm:text-xs text-emerald-600 block">Via UPI QR (Verified)</span>
                 </div>
-                <span className="text-center text-xs font-bold text-emerald-700 uppercase bg-emerald-100 px-2 py-0.5 rounded-full justify-self-center">
+                <span className="hidden sm:inline-block text-center text-xs font-bold text-emerald-700 uppercase bg-emerald-100 px-2 py-0.5 rounded-full justify-self-center">
                   PAID
                 </span>
-                <span className="text-right font-black text-emerald-600 text-base">₹{Number(advanceAmount).toLocaleString("en-IN")}</span>
+                <span className="sm:text-right font-black text-emerald-600 text-sm sm:text-base shrink-0">₹{Number(advanceAmount).toLocaleString("en-IN")}</span>
               </div>
 
-              <div className="px-5 py-3.5 grid grid-cols-3 items-center bg-amber-50/40">
+              <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap sm:grid sm:grid-cols-3 items-center justify-between gap-1.5 bg-amber-50/40">
                 <div>
                   <span className="font-bold text-amber-900">Remaining Balance</span>
-                  <span className="text-xs text-amber-600 block">Due after service</span>
+                  <span className="text-[11px] sm:text-xs text-amber-600 block">Due after service (Offline)</span>
                 </div>
-                <span className="text-center text-xs font-bold text-amber-700 uppercase bg-amber-100 px-2 py-0.5 rounded-full justify-self-center">
+                <span className="hidden sm:inline-block text-center text-xs font-bold text-amber-700 uppercase bg-amber-100 px-2 py-0.5 rounded-full justify-self-center">
                   OFFLINE PAYMENT
                 </span>
-                <span className="text-right font-black text-amber-700 text-base">₹{Number(remainingAmount).toLocaleString("en-IN")}</span>
+                <span className="sm:text-right font-black text-amber-700 text-sm sm:text-base shrink-0">₹{Number(remainingAmount).toLocaleString("en-IN")}</span>
               </div>
             </div>
           </div>

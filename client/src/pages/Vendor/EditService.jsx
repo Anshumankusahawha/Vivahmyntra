@@ -462,7 +462,7 @@ const EditService = () => {
                   type="file"
                   accept="image/*"
                   onChange={handleImage}
-                  className="text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FFF8ED] file:text-[#641B2E] hover:file:bg-[#E8D5B5]/40 cursor-pointer"
+                  className="w-full max-w-full text-xs text-gray-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FFF8ED] file:text-[#641B2E] hover:file:bg-[#E8D5B5]/40 cursor-pointer"
                 />
               </div>
 
@@ -476,9 +476,9 @@ const EditService = () => {
 
           {/* Add-on Options Section */}
           <div>
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E8D5B5]/60">
-              <h2 className="text-lg font-bold font-heading text-[#3B101D] flex items-center gap-2">
-                <FaLayerGroup className="text-[#C9A45C]" /> Add-on Options ({options.length})
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-[#E8D5B5]/60">
+              <h2 className="text-base sm:text-lg font-bold font-heading text-[#3B101D] flex items-center gap-2">
+                <FaLayerGroup className="text-[#C9A45C] shrink-0" /> Add-on Options ({options.length})
               </h2>
 
               {!showOptionForm && (
@@ -566,7 +566,7 @@ const EditService = () => {
                       type="file"
                       accept="image/*"
                       onChange={handleOptionFile}
-                      className="text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FFF8ED] file:text-[#641B2E] hover:file:bg-[#E8D5B5]/40 cursor-pointer"
+                      className="w-full max-w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#FFF8ED] file:text-[#641B2E] hover:file:bg-[#E8D5B5]/40 cursor-pointer"
                     />
                   </div>
 

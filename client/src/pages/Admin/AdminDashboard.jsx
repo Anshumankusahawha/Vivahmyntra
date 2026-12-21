@@ -189,19 +189,19 @@ const AdminDashboard = () => {
               {a.recentClients.map((client) => (
                 <div
                   key={client._id}
-                  className="p-3 bg-slate-50/80 rounded-xl border border-slate-100 flex items-center justify-between text-xs hover:bg-[#FFF8ED]/30 transition"
+                  className="p-3 bg-slate-50/80 rounded-xl border border-slate-100 flex items-center justify-between gap-2 text-xs hover:bg-[#FFF8ED]/30 transition"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-7 h-7 rounded-full bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 flex items-center justify-center font-bold text-xs shrink-0">
                       {(client.name || "C").charAt(0).toUpperCase()}
                     </span>
-                    <div>
-                      <span className="font-bold text-slate-900 block">{client.name}</span>
-                      <span className="text-[11px] text-slate-500">{client.email}</span>
+                    <div className="min-w-0">
+                      <span className="font-bold text-slate-900 block truncate">{client.name}</span>
+                      <span className="text-[11px] text-slate-500 block truncate">{client.email}</span>
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                       Auto-Active
                     </span>
@@ -235,21 +235,21 @@ const AdminDashboard = () => {
                 return (
                   <div
                     key={vendor._id}
-                    className="p-3 bg-slate-50/80 rounded-xl border border-slate-100 flex items-center justify-between text-xs hover:bg-[#FFF8ED]/30 transition"
+                    className="p-3 bg-slate-50/80 rounded-xl border border-slate-100 flex items-center justify-between gap-2 text-xs hover:bg-[#FFF8ED]/30 transition"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <span className="w-7 h-7 rounded-lg bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/30 flex items-center justify-center font-bold text-xs shrink-0">
                         <FaStore />
                       </span>
-                      <div>
-                        <span className="font-bold text-slate-900 block">{vendor.businessName || vendor.name}</span>
-                        <span className="text-[11px] text-slate-500">
+                      <div className="min-w-0">
+                        <span className="font-bold text-slate-900 block truncate">{vendor.businessName || vendor.name}</span>
+                        <span className="text-[11px] text-slate-500 block truncate">
                           {vendor.category || "Wedding Service"} • {vendor.city || "India"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-right shrink-0">
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                           isApproved
@@ -273,14 +273,14 @@ const AdminDashboard = () => {
 
       {/* 3. RECENT BOOKINGS MONITORING FEED */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-        <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-100">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <FaCalendarCheck className="text-[#641B2E]" /> Recent Booking Transactions
+              <FaCalendarCheck className="text-[#641B2E] shrink-0" /> Recent Booking Transactions
             </h3>
             <p className="text-[11px] text-slate-400">Live platform-wide bookings feed with vendor response tracking</p>
           </div>
-          <Link to="/admin/bookings" className="text-xs font-bold text-[#641B2E] hover:text-[#3B101D] hover:underline">
+          <Link to="/admin/bookings" className="text-xs font-bold text-[#641B2E] hover:text-[#3B101D] hover:underline shrink-0">
             View All Platform Bookings →
           </Link>
         </div>

@@ -116,14 +116,14 @@ const BookingDetailsModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-body">
+    <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-body">
       <div
         id="booking-detail-modal-card"
-        className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl relative border border-stone-200/80 my-auto flex flex-col max-h-[92vh] overflow-hidden"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full shadow-2xl relative border border-stone-200/80 my-auto flex flex-col max-h-[92vh] overflow-hidden"
       >
         {/* --- HEADER --- */}
-        <div className="bg-[#3B101D] text-white p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shrink-0 border-b border-[#C9A45C]/30">
-          <div>
+        <div className="bg-[#3B101D] text-white p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 shrink-0 border-b border-[#C9A45C]/30">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#641B2E] text-[#FFF8ED] border border-[#C9A45C]/40">
                 {booking.service?.category || "Wedding Service"}
@@ -346,14 +346,14 @@ const BookingDetailsModal = ({
                   {booking.selectedOptions.map((opt, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between text-xs bg-stone-50 px-3 py-2 rounded-xl border border-stone-100"
+                      className="flex items-start sm:items-center justify-between gap-2 text-xs bg-stone-50 px-3 py-2 rounded-xl border border-stone-100"
                     >
-                      <div className="flex items-center gap-2">
-                        <FaTag className="text-[#C9A45C] text-[10px]" />
-                        <span className="font-semibold text-stone-800">{opt.name}</span>
+                      <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                        <FaTag className="text-[#C9A45C] text-[10px] shrink-0" />
+                        <span className="font-semibold text-stone-800 break-words">{opt.name}</span>
                         {opt.description && <span className="text-stone-400 text-[11px]">({opt.description})</span>}
                       </div>
-                      <span className="font-bold text-[#641B2E]">
+                      <span className="font-bold text-[#641B2E] shrink-0">
                         + ₹{Number(opt.price || 0).toLocaleString("en-IN")}
                       </span>
                     </div>
@@ -404,9 +404,9 @@ const BookingDetailsModal = ({
 
           {/* 5. PAYMENT INFORMATION & BREAKDOWN */}
           <div className="bg-gradient-to-br from-[#FFF8ED] to-white rounded-2xl p-4 sm:p-5 border border-[#C9A45C]/30">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#641B2E] flex items-center justify-between gap-2 mb-3">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#641B2E] flex flex-wrap items-center justify-between gap-2 mb-3">
               <span className="flex items-center gap-2">
-                <FaCreditCard className="text-xs text-[#641B2E]" /> Payment Information & Financial Breakdown
+                <FaCreditCard className="text-xs text-[#641B2E] shrink-0" /> Payment Information & Financial Breakdown
               </span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                 {getPaymentVerificationStatus()}

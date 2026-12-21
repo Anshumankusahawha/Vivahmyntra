@@ -391,7 +391,7 @@ const ServiceDetails = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm border border-gray-100">
           {/* Image Side */}
           <div className="lg:col-span-6 relative flex flex-col gap-3 sm:gap-4">
-            <div className="relative overflow-hidden h-64 sm:h-96 sm:h-[420px] rounded-2xl shadow-md border border-[#E8D5B5]">
+            <div className="relative overflow-hidden h-64 sm:h-96 lg:h-[420px] rounded-2xl shadow-md border border-[#E8D5B5]">
               <img
                 src={
                   activeImage ||
@@ -508,7 +508,7 @@ const ServiceDetails = () => {
 
               {/* About the Vendor Info Card */}
               <div className="mt-6 sm:mt-8 bg-[#FFF8ED] p-4 sm:p-5 rounded-2xl border border-[#E8D5B5] shadow-xs">
-                <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-[#E8D5B5]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-[#E8D5B5]">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#641B2E] flex items-center gap-2">
                     <FaUser className="text-[#C9A45C]" /> About the Vendor
                   </h3>
@@ -704,21 +704,21 @@ const ServiceDetails = () => {
                 </div>
 
                 <div className="space-y-2 text-xs sm:text-sm text-[#E8D5B5]/90">
-                  <div className="flex justify-between">
-                    <span>Base Service Package ({service.title})</span>
-                    <span className="font-bold text-white">₹{Number(basePrice).toLocaleString("en-IN")}</span>
+                  <div className="flex justify-between gap-3">
+                    <span className="min-w-0 break-words">Base Service Package ({service.title})</span>
+                    <span className="font-bold text-white shrink-0">₹{Number(basePrice).toLocaleString("en-IN")}</span>
                   </div>
 
                   {selectedOptions.map((opt, i) => (
-                    <div key={i} className="flex justify-between text-xs text-[#E8D5B5] pl-4 border-l-2 border-[#C9A45C]">
-                      <span>✓ {opt.name}</span>
-                      <span className="font-semibold">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
+                    <div key={i} className="flex justify-between gap-3 text-xs text-[#E8D5B5] pl-4 border-l-2 border-[#C9A45C]">
+                      <span className="min-w-0 break-words">✓ {opt.name}</span>
+                      <span className="font-semibold shrink-0">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
                     </div>
                   ))}
 
-                  <div className="pt-3 border-t border-[#641B2E] flex justify-between items-center text-sm sm:text-lg">
+                  <div className="pt-3 border-t border-[#641B2E] flex justify-between items-center gap-3 text-sm sm:text-lg">
                     <span className="font-heading font-bold text-white">Total Calculated Price</span>
-                    <span className="font-heading text-xl sm:text-2xl font-bold text-[#C9A45C]">
+                    <span className="font-heading text-xl sm:text-2xl font-bold text-[#C9A45C] shrink-0">
                       ₹{Number(calculatedTotal).toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -761,19 +761,19 @@ const ServiceDetails = () => {
 
         {/* Reviews & Ratings Section */}
         <div className="mt-8 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-xs border border-[#E8D5B5]">
-          <div className="flex items-center justify-between border-b border-[#E8D5B5]/60 pb-4 sm:pb-6 mb-5 sm:mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8D5B5]/60 pb-4 sm:pb-6 mb-5 sm:mb-6">
             <div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#252126] flex items-center gap-2">
-                <FaCommentAlt className="text-[#C9A45C]" /> Customer Reviews & Ratings
+                <FaCommentAlt className="text-[#C9A45C] shrink-0" /> Customer Reviews & Ratings
               </h2>
               <p className="text-gray-500 text-xs sm:text-sm mt-1">
                 Verified reviews from customers who have booked this service.
               </p>
             </div>
 
-            <div className="text-right">
+            <div className="text-left sm:text-right shrink-0">
               <span className="font-heading text-2xl sm:text-3xl font-bold text-[#252126]">{avgRating > 0 ? avgRating.toFixed(1) : "0.0"}</span>
-              <div className="flex items-center justify-end text-[#C9A45C] text-xs sm:text-sm my-0.5">
+              <div className="flex items-center sm:justify-end text-[#C9A45C] text-xs sm:text-sm my-0.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <FaStar key={star} className={star <= Math.round(avgRating) ? "text-[#C9A45C]" : "text-gray-200"} />
                 ))}
@@ -849,8 +849,8 @@ const ServiceDetails = () => {
             ) : (
               reviews.map((rev) => (
                 <div key={rev._id} className="p-4 sm:p-5 bg-gray-50 rounded-2xl border border-gray-100">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#641B2E] text-[#E8D5B5] font-bold flex items-center justify-center text-sm sm:text-base shadow-xs shrink-0 border border-[#C9A45C]/40">
                         {rev.user?.name ? rev.user.name.charAt(0).toUpperCase() : "U"}
                       </div>

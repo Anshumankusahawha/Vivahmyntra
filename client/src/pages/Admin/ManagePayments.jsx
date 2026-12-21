@@ -581,8 +581,8 @@ const ManagePayments = () => {
 
       {/* 1. View Screenshot Modal */}
       {screenshotModalPayment && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-[#E8D5B5] space-y-4 my-auto">
+        <div className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-[#E8D5B5] space-y-4 my-auto max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
                 <h3 className="text-lg font-bold font-heading text-[#3B101D]">
@@ -652,20 +652,21 @@ const ManagePayments = () => {
 
       {/* 2. View Booking & Audit Trail Modal */}
       {bookingModalPayment && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-[#E8D5B5] space-y-4 my-auto max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div>
-                <h3 className="text-lg font-bold font-heading text-[#3B101D]">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-[#E8D5B5] space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
+              <div className="min-w-0">
+                <h3 className="text-base sm:text-lg font-bold font-heading text-[#3B101D]">
                   Booking & Payment Audit Details
                 </h3>
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-xs text-slate-500 font-mono break-all">
                   Booking ID: {bookingModalPayment.booking?._id || "N/A"}
                 </p>
               </div>
               <button
                 onClick={() => setBookingModalPayment(null)}
-                className="p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+                className="p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer shrink-0"
+                aria-label="Close modal"
               >
                 <FaTimes />
               </button>
@@ -704,7 +705,7 @@ const ManagePayments = () => {
               </div>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-3 gap-3 text-xs">
+            <div className="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
                 <span className="text-slate-400 block">Total Booking</span>
                 <span className="font-bold text-slate-900">
@@ -743,7 +744,7 @@ const ManagePayments = () => {
                       key={i}
                       className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] flex flex-col gap-0.5"
                     >
-                      <div className="flex justify-between font-bold text-slate-800">
+                      <div className="flex flex-wrap justify-between gap-1 font-bold text-slate-800">
                         <span>{log.action}</span>
                         <span className="text-slate-400 font-normal">
                           {new Date(log.timestamp).toLocaleString("en-IN")}
@@ -769,8 +770,8 @@ const ManagePayments = () => {
 
       {/* 3. Approve Payment Modal */}
       {approveModalPayment && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E8D5B5] space-y-4">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-[#E8D5B5] space-y-4 my-auto max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold font-heading text-[#3B101D] flex items-center gap-2">
                 <FaShieldAlt className="text-emerald-600" /> Approve Manual UPI Payment
@@ -850,10 +851,10 @@ const ManagePayments = () => {
 
       {/* 4. Reject Payment Modal */}
       {rejectModalPayment && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
           <form
             onSubmit={handleRejectSubmit}
-            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-200 space-y-4"
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-rose-200 space-y-4 my-auto max-h-[92vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold font-heading text-rose-800">Reject Payment Proof</h3>
@@ -906,10 +907,10 @@ const ManagePayments = () => {
 
       {/* 5. Request New Screenshot Modal */}
       {resubmitModalPayment && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
           <form
             onSubmit={handleRequestNewScreenshotSubmit}
-            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-200 space-y-4"
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-amber-200 space-y-4 my-auto max-h-[92vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold font-heading text-[#3B101D]">

@@ -138,7 +138,7 @@ const ManageCoupons = () => {
                   {c.isActive ? "Active" : "Inactive"}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-[11px] bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] bg-slate-50 p-3 rounded-xl border border-slate-100">
                 <div>
                   <span className="text-slate-400 uppercase font-bold block text-[10px]">Discount</span>
                   <span className="font-bold text-slate-900">₹{c.discountAmount} (Advance)</span>

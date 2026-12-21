@@ -201,7 +201,7 @@ const BookingModal = ({
     <form
       id="booking-section"
       onSubmit={handleSubmit}
-      className="space-y-5 mt-6 bg-[#FFF8ED]/50 p-5 sm:p-8 rounded-3xl border border-[#E8D5B5] scroll-mt-28"
+      className="space-y-5 mt-6 bg-[#FFF8ED]/50 p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E8D5B5] scroll-mt-28"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E8D5B5] pb-4 gap-2">
         <div>
@@ -280,11 +280,11 @@ const BookingModal = ({
               <span className="font-bold text-gray-900">₹{Number(basePrice).toLocaleString("en-IN")}</span>
             </div>
             {selectedOptions.map((opt, idx) => (
-              <div key={idx} className="py-1.5 flex justify-between items-center text-gray-700">
-                <span className="flex items-center gap-1.5 font-semibold">
-                  <FaCheckCircle className="text-emerald-500 text-xs shrink-0" /> {opt.name}
+              <div key={idx} className="py-1.5 flex justify-between items-center gap-2 text-gray-700">
+                <span className="flex items-center gap-1.5 font-semibold min-w-0">
+                  <FaCheckCircle className="text-emerald-500 text-xs shrink-0" /> <span className="truncate">{opt.name}</span>
                 </span>
-                <span className="font-bold text-[#641B2E]">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
+                <span className="font-bold text-[#641B2E] shrink-0">+₹{Number(opt.price).toLocaleString("en-IN")}</span>
               </div>
             ))}
           </div>

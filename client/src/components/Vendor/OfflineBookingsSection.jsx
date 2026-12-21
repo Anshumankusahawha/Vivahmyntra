@@ -70,7 +70,7 @@ const OfflineBookingsSection = ({ onBookingChanged }) => {
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 shadow-xs border border-stone-200/80 font-body">
+    <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs border border-stone-200/80 font-body">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-stone-100 pb-4 mb-6">
         <div>

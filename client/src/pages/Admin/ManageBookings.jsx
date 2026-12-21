@@ -643,14 +643,14 @@ const ManageBookings = () => {
 
       {/* 4. COMPLETE ADMIN BOOKING DETAILS MODAL */}
       {selectedBooking && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div
             id="booking-detail-modal-card"
-            className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl relative border border-slate-100 my-auto flex flex-col max-h-[92vh] overflow-hidden"
+            className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full shadow-2xl relative border border-slate-100 my-auto flex flex-col max-h-[92vh] overflow-hidden"
           >
             {/* Modal Header */}
-            <div className="bg-[#3B101D] text-white p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shrink-0 border-b border-[#C9A45C]/30">
-              <div>
+            <div className="bg-[#3B101D] text-white p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shrink-0 border-b border-[#C9A45C]/30">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#641B2E] text-[#C9A45C] border border-[#C9A45C]/40">
                     {selectedBooking.service?.category || "Wedding Service"}
@@ -662,11 +662,11 @@ const ManageBookings = () => {
                     Status: {selectedBooking.status}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-heading font-black text-white">
+                <h3 className="text-lg sm:text-2xl font-heading font-black text-white break-words">
                   {selectedBooking.service?.title || "Wedding Service Reservation"}
                 </h3>
-                <div className="flex items-center gap-2 mt-1 text-xs text-white/70">
-                  <span>Booking ID: <strong className="font-mono text-white">#{selectedBooking._id}</strong></span>
+                <div className="flex items-center gap-2 mt-1 text-xs text-white/70 min-w-0">
+                  <span className="break-all">Booking ID: <strong className="font-mono text-white">#{selectedBooking._id}</strong></span>
                   <button
                     onClick={() => handleCopyBookingId(selectedBooking._id)}
                     className="hover:text-white p-1 cursor-pointer"
@@ -779,7 +779,7 @@ const ManageBookings = () => {
                   </div>
 
                   {/* Quick Action Buttons */}
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {/* Manual Fallback WhatsApp Chat */}
                     {selectedBooking.vendor?.phone && (
                       <a

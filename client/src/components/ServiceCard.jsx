@@ -174,14 +174,14 @@ const ServiceCard = ({ service, isWishlistedInitial = false, onWishlistToggle })
 
       {/* Footer / Price & Actions */}
       <div className="p-4 sm:p-5 pt-3 flex flex-col gap-3 border-t border-[#E8D5B5]/40 mt-auto bg-[#FFF8ED]/30">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <span className="text-[10px] text-gray-500 block font-medium uppercase tracking-wider">Starting Price</span>
             <span className="font-heading text-lg sm:text-xl font-bold text-[#641B2E]">
               ₹{Number(service.price).toLocaleString("en-IN")}
             </span>
           </div>
-          <span className="text-[10.5px] font-semibold text-[#641B2E] bg-[#FFF8ED] border border-[#E8D5B5] px-2.5 py-0.5 rounded-full">
+          <span className="text-[10px] sm:text-[10.5px] font-semibold text-[#641B2E] bg-[#FFF8ED] border border-[#E8D5B5] px-2 sm:px-2.5 py-0.5 rounded-full whitespace-nowrap">
             Advance: ₹{Math.min(Number(service.price || 1000), 1000).toLocaleString("en-IN")}
           </span>
         </div>
@@ -189,7 +189,7 @@ const ServiceCard = ({ service, isWishlistedInitial = false, onWishlistToggle })
         <div className="grid grid-cols-2 gap-2">
           <Link
             to={`/service/${service._id}`}
-            className="text-[#641B2E] bg-white hover:text-white hover:bg-[#641B2E] font-semibold text-xs py-2.5 px-3 rounded-xl transition-colors border border-[#C9A45C]/70 touch-target flex items-center justify-center text-center"
+            className="text-[#641B2E] bg-white hover:text-white hover:bg-[#641B2E] font-semibold text-xs py-2.5 px-2 sm:px-3 rounded-xl transition-colors border border-[#C9A45C]/70 touch-target flex items-center justify-center text-center min-w-0"
           >
             View Details
           </Link>
@@ -197,9 +197,9 @@ const ServiceCard = ({ service, isWishlistedInitial = false, onWishlistToggle })
           <button
             type="button"
             onClick={handleBookNow}
-            className="bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-2.5 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs border border-[#C9A45C]/30 cursor-pointer touch-target"
+            className="bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-2.5 px-2 sm:px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs border border-[#C9A45C]/30 cursor-pointer touch-target min-w-0"
           >
-            <FaCalendarCheck className="text-[#C9A45C]" /> Book Now
+            <FaCalendarCheck className="text-[#C9A45C] shrink-0" /> Book Now
           </button>
         </div>
       </div>

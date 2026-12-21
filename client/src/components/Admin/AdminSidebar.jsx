@@ -89,36 +89,39 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }) => {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-xs lg:hidden"
+          aria-hidden="true"
         />
       )}
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#250811] text-[#E8D5B5] flex flex-col justify-between border-r border-[#641B2E]/60 transition-transform duration-300 ease-in-out lg:translate-x-0 font-body ${
+        className={`fixed top-0 bottom-0 left-0 z-[60] w-64 max-w-[85vw] bg-[#250811] text-[#E8D5B5] flex flex-col border-r border-[#641B2E]/60 transition-transform duration-300 ease-in-out lg:translate-x-0 font-body ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div>
+        <div className="flex flex-col flex-1 min-h-0">
           {/* Brand Header */}
-          <div className="h-16 px-6 flex items-center justify-between border-b border-[#641B2E]/60 bg-[#1A050B]">
-            <Link to="/admin/dashboard" className="flex items-center gap-2">
+          <div className="h-16 px-5 sm:px-6 flex items-center justify-between border-b border-[#641B2E]/60 bg-[#1A050B] shrink-0">
+            <Link to="/admin/dashboard" className="flex items-center gap-2 min-w-0">
               <Logo size="sm" variant="light" />
-              <span className="hidden sm:inline-block text-[9px] font-bold uppercase tracking-widest text-[#C9A45C] bg-[#C9A45C]/15 border border-[#C9A45C]/30 px-1.5 py-0.5 rounded">
+              <span className="hidden sm:inline-block text-[9px] font-bold uppercase tracking-widest text-[#C9A45C] bg-[#C9A45C]/15 border border-[#C9A45C]/30 px-1.5 py-0.5 rounded shrink-0">
                 Admin
               </span>
             </Link>
 
             <button
+              type="button"
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden text-[#E8D5B5]/70 hover:text-white p-1 rounded-lg"
+              className="lg:hidden text-[#E8D5B5]/70 hover:text-white p-2 rounded-lg touch-target shrink-0"
+              aria-label="Close navigation menu"
             >
               <FaTimes className="text-lg" />
             </button>
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <nav className="p-3 space-y-4 overflow-y-auto flex-1 min-h-0">
             {navSections.map((section) => (
               <div key={section.title} className="space-y-1">
                 <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C9A45C]/70">

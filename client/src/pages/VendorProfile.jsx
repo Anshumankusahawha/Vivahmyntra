@@ -241,13 +241,13 @@ const VendorProfile = () => {
         )}
 
         {/* Top Breadcrumb & Share Pill */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full pt-6 relative z-10 flex items-center justify-between text-xs text-[#E8D5B5]/90">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full pt-4 sm:pt-6 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#E8D5B5]/90">
+          <div className="flex items-center gap-2 flex-wrap min-w-0">
             <Link to="/" className="hover:text-white transition">Home</Link>
             <span>/</span>
             <Link to="/services" className="hover:text-white transition">Vendors</Link>
             <span>/</span>
-            <span className="text-white font-semibold truncate max-w-[200px] sm:max-w-none">
+            <span className="text-white font-semibold truncate max-w-[160px] sm:max-w-none">
               {businessDisplayName}
             </span>
           </div>
@@ -255,7 +255,7 @@ const VendorProfile = () => {
           <button
             type="button"
             onClick={handleShare}
-            className="bg-black/30 hover:bg-black/50 text-[#E8D5B5] hover:text-white border border-[#C9A45C]/40 px-3 py-1.5 rounded-full text-xs transition flex items-center gap-1.5 backdrop-blur-md cursor-pointer"
+            className="bg-black/30 hover:bg-black/50 text-[#E8D5B5] hover:text-white border border-[#C9A45C]/40 px-3 py-1.5 rounded-full text-xs transition flex items-center gap-1.5 backdrop-blur-md cursor-pointer shrink-0"
             title="Share this vendor profile"
           >
             {copied ? <FaCheck className="text-emerald-400" /> : <FaShareAlt />}
@@ -265,8 +265,8 @@ const VendorProfile = () => {
       </div>
 
       {/* Vendor Profile Header Card */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full -mt-20 sm:-mt-24 relative z-10 mb-10">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_12px_40px_rgba(59,16,29,0.08)] border border-[#E8D5B5] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full -mt-12 sm:-mt-20 md:-mt-24 relative z-10 mb-8 sm:mb-10">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-[0_12px_40px_rgba(59,16,29,0.08)] border border-[#E8D5B5] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 w-full">
             {/* Vendor Avatar */}
             <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl bg-[#FFF8ED] border-4 border-white shadow-lg overflow-hidden flex items-center justify-center text-[#641B2E] font-heading font-bold text-3xl sm:text-4xl shrink-0">
@@ -433,12 +433,12 @@ const VendorProfile = () => {
                 Verification Details
               </span>
 
-              <div className="flex items-center justify-between text-gray-700">
-                <span className="flex items-center gap-1.5">
-                  <FaCheckCircle className={isVerified ? "text-emerald-600" : "text-gray-300"} />
+              <div className="flex items-center justify-between gap-2 text-gray-700">
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <FaCheckCircle className={isVerified ? "text-emerald-600 shrink-0" : "text-gray-300 shrink-0"} />
                   <span>Partner Verification</span>
                 </span>
-                <strong className={isVerified ? "text-emerald-700 font-bold" : "text-gray-500"}>
+                <strong className={`${isVerified ? "text-emerald-700 font-bold" : "text-gray-500"} text-right shrink-0`}>
                   {isVerified ? "Approved & Verified" : "Under Review"}
                 </strong>
               </div>
@@ -505,27 +505,27 @@ const VendorProfile = () => {
 
             <div className="space-y-2.5 text-xs text-gray-600">
               {locVillage && (
-                <div className="flex justify-between py-1 border-b border-gray-100">
-                  <span className="text-gray-400">Village / Locality:</span>
-                  <strong className="text-gray-800 font-semibold">{locVillage}</strong>
+                <div className="flex justify-between gap-2 py-1 border-b border-gray-100">
+                  <span className="text-gray-400 shrink-0">Village / Locality:</span>
+                  <strong className="text-gray-800 font-semibold text-right break-words">{locVillage}</strong>
                 </div>
               )}
               {locDistrict && (
-                <div className="flex justify-between py-1 border-b border-gray-100">
-                  <span className="text-gray-400">District:</span>
-                  <strong className="text-gray-800 font-semibold">{locDistrict}</strong>
+                <div className="flex justify-between gap-2 py-1 border-b border-gray-100">
+                  <span className="text-gray-400 shrink-0">District:</span>
+                  <strong className="text-gray-800 font-semibold text-right break-words">{locDistrict}</strong>
                 </div>
               )}
               {locState && (
-                <div className="flex justify-between py-1 border-b border-gray-100">
-                  <span className="text-gray-400">State:</span>
-                  <strong className="text-gray-800 font-semibold">{locState}</strong>
+                <div className="flex justify-between gap-2 py-1 border-b border-gray-100">
+                  <span className="text-gray-400 shrink-0">State:</span>
+                  <strong className="text-gray-800 font-semibold text-right break-words">{locState}</strong>
                 </div>
               )}
               {locPincode && (
-                <div className="flex justify-between py-1 border-b border-gray-100">
-                  <span className="text-gray-400">Pincode:</span>
-                  <strong className="text-gray-800 font-semibold">{locPincode}</strong>
+                <div className="flex justify-between gap-2 py-1 border-b border-gray-100">
+                  <span className="text-gray-400 shrink-0">Pincode:</span>
+                  <strong className="text-gray-800 font-semibold text-right">{locPincode}</strong>
                 </div>
               )}
               {locAddress && (

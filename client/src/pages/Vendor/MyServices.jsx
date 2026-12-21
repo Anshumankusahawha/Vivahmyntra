@@ -188,21 +188,21 @@ const MyServices = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="p-5 pt-0 flex items-center justify-between gap-2.5">
+              <div className="p-4 sm:p-5 pt-0 flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => handleOpenPreview(item)}
-                  className="flex-1 bg-[#FFF8ED] hover:bg-[#E8D5B5]/40 text-[#641B2E] font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-subtle border border-[#C9A45C]/40 cursor-pointer"
+                  className="flex-1 min-w-[72px] min-h-[40px] bg-[#FFF8ED] hover:bg-[#E8D5B5]/40 text-[#641B2E] font-bold py-2.5 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-subtle border border-[#C9A45C]/40 cursor-pointer"
                   title="Quick View & Details"
                 >
-                  <FaEye className="text-[#C9A45C]" /> View
+                  <FaEye className="text-[#C9A45C] shrink-0" /> View
                 </button>
 
                 <a
                   href={`/service/${item._id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-xs transition border border-gray-200"
+                  className="p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-xs transition border border-gray-200 shrink-0"
                   title="Open Customer Page in New Tab"
                 >
                   <FaExternalLinkAlt />
@@ -211,16 +211,16 @@ const MyServices = () => {
                 <button
                   type="button"
                   onClick={() => navigate(`/vendor/edit-service/${item._id}`)}
-                  className="flex-1 bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="flex-1 min-w-[72px] min-h-[40px] bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-2.5 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
                   title="Edit Service"
                 >
-                  <FaEdit /> Edit
+                  <FaEdit className="shrink-0" /> Edit
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleDelete(item._id)}
-                  className="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold rounded-xl text-xs transition"
+                  className="p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold rounded-xl text-xs transition shrink-0"
                   title="Delete Service"
                 >
                   <FaTrash />
@@ -233,15 +233,15 @@ const MyServices = () => {
 
       {/* Service Details Preview Modal */}
       {selectedService && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-100 flex flex-col my-8">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[60] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-100 flex flex-col my-auto">
             {/* Modal Header */}
-            <div className="p-6 border-b border-[#E8D5B5]/60 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-10">
-              <div className="flex items-center gap-3">
-                <span className="bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+            <div className="p-4 sm:p-6 border-b border-[#E8D5B5]/60 flex items-start sm:items-center justify-between gap-2 sticky top-0 bg-white/95 backdrop-blur-md z-10">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="bg-[#FFF8ED] text-[#641B2E] border border-[#C9A45C]/40 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider shrink-0">
                   {selectedService.category}
                 </span>
-                <h3 className="text-xl font-bold font-heading text-[#3B101D] truncate max-w-sm">
+                <h3 className="text-base sm:text-xl font-bold font-heading text-[#3B101D] truncate max-w-full sm:max-w-sm">
                   {selectedService.title}
                 </h3>
               </div>
@@ -249,8 +249,9 @@ const MyServices = () => {
               <button
                 type="button"
                 onClick={handleClosePreview}
-                className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-sm transition-subtle cursor-pointer"
+                className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-sm transition-subtle cursor-pointer shrink-0"
                 title="Close"
+                aria-label="Close service preview"
               >
                 <FaTimes />
               </button>
@@ -318,7 +319,7 @@ const MyServices = () => {
                 <h4 className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-200 pb-2">
                   <FaMapMarkerAlt className="text-[#641B2E]" /> Service Location Details
                 </h4>
-                <div className="grid grid-cols-2 gap-2 text-xs text-gray-700 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-700 pt-1">
                   <p>
                     <span className="text-gray-400">Village / Locality:</span>{" "}
                     <strong className="text-gray-900 font-bold">
@@ -413,12 +414,12 @@ const MyServices = () => {
             </div>
 
             {/* Modal Footer Actions */}
-            <div className="p-6 border-t border-gray-100 bg-gray-50 rounded-b-3xl flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
+            <div className="p-4 sm:p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl sm:rounded-b-3xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 sticky bottom-0">
               <a
                 href={`/service/${selectedService._id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-900 hover:bg-gray-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-sm"
+                className="bg-gray-900 hover:bg-gray-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm min-h-[40px]"
               >
                 <FaExternalLinkAlt /> Open Customer Listing
               </a>
@@ -430,7 +431,7 @@ const MyServices = () => {
                     handleClosePreview();
                     navigate(`/vendor/edit-service/${selectedService._id}`);
                   }}
-                  className="bg-[#641B2E] hover:bg-[#3B101D] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+                  className="flex-1 sm:flex-initial justify-center bg-[#641B2E] hover:bg-[#3B101D] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-sm cursor-pointer min-h-[40px]"
                 >
                   <FaEdit /> Edit Listing
                 </button>
@@ -438,7 +439,7 @@ const MyServices = () => {
                 <button
                   type="button"
                   onClick={handleClosePreview}
-                  className="bg-white hover:bg-gray-100 text-gray-700 font-bold px-4 py-2.5 rounded-xl text-xs border border-gray-200 transition"
+                  className="flex-1 sm:flex-initial bg-white hover:bg-gray-100 text-gray-700 font-bold px-4 py-2.5 rounded-xl text-xs border border-gray-200 transition min-h-[40px]"
                 >
                   Close
                 </button>

@@ -116,7 +116,7 @@ const BookingReceiptModal = ({ booking, onClose, isVendorView = false }) => {
     booking.advancePaid;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
+    <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-body">
       <div
         id="printable-receipt-modal"
         className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-8 shadow-2xl relative border border-gray-100 my-auto max-h-[92vh] overflow-y-auto flex flex-col"
@@ -125,8 +125,9 @@ const BookingReceiptModal = ({ booking, onClose, isVendorView = false }) => {
         <button
           onClick={onClose}
           type="button"
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition print:hidden cursor-pointer"
+          className="absolute top-3 right-3 sm:top-6 sm:right-6 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition print:hidden cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
           title="Close"
+          aria-label="Close receipt modal"
         >
           <FaTimes className="text-xl" />
         </button>
@@ -134,7 +135,7 @@ const BookingReceiptModal = ({ booking, onClose, isVendorView = false }) => {
         {/* Printable Receipt Body */}
         <div ref={receiptRef} className="space-y-5 sm:space-y-6">
           {/* Top Brand Header */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-200 pb-4 sm:pb-5 gap-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-200 pb-4 sm:pb-5 gap-3 pr-10">
             <div>
               <div className="flex items-center gap-2">
                 <Logo size="md" showTagline={true} />
@@ -280,9 +281,9 @@ const BookingReceiptModal = ({ booking, onClose, isVendorView = false }) => {
               <span>Amount</span>
             </div>
 
-            <div className="p-4 bg-white flex justify-between items-center border-b border-gray-100">
-              <div>
-                <h5 className="font-bold text-gray-900 text-sm">
+            <div className="p-3.5 sm:p-4 bg-white flex justify-between items-start sm:items-center gap-3 border-b border-gray-100">
+              <div className="min-w-0">
+                <h5 className="font-bold text-gray-900 text-sm break-words">
                   {booking.service?.title || "Wedding Package"}
                 </h5>
                 <p className="text-gray-500 text-[11px]">
@@ -290,7 +291,7 @@ const BookingReceiptModal = ({ booking, onClose, isVendorView = false }) => {
                   {booking.service?.city ? `• City: ${booking.service.city}` : ""}
                 </p>
               </div>
-              <span className="font-bold text-gray-900 text-sm">
+              <span className="font-bold text-gray-900 text-sm shrink-0">
                 ₹{Number(booking.basePrice || booking.service?.price || totalPrice).toLocaleString("en-IN")}
               </span>
             </div>

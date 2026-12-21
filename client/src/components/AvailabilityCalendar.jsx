@@ -117,15 +117,15 @@ const AvailabilityCalendar = ({
   return (
     <div className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-sm border border-gray-100 space-y-4">
       {/* Calendar Header */}
-      <div className="flex items-center justify-between border-b border-[#E8D5B5]/60 pb-3">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E8D5B5]/60 pb-3">
+        <div className="flex items-center gap-2 min-w-0">
           <FaCalendarAlt className="text-[#C9A45C] text-sm sm:text-base shrink-0" />
-          <h3 className="font-heading font-bold text-[#252126] text-sm sm:text-base">
+          <h3 className="font-heading font-bold text-[#252126] text-sm sm:text-base truncate">
             {MONTH_NAMES[currentMonth]} {currentYear}
           </h3>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={handlePrevMonth}
@@ -154,9 +154,9 @@ const AvailabilityCalendar = ({
       )}
 
       {/* Days of Week Row */}
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+      <div className="grid grid-cols-7 gap-1 text-center text-[9px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-tight sm:tracking-wider">
         {DAYS_OF_WEEK.map((d) => (
-          <div key={d} className="py-1">
+          <div key={d} className="py-1 min-w-0">
             {d}
           </div>
         ))}
@@ -206,9 +206,9 @@ const AvailabilityCalendar = ({
               type="button"
               disabled={!isVendorView && isPast}
               onClick={() => handleDayClick(day)}
-              className={`min-h-[44px] h-11 sm:h-13 rounded-xl sm:rounded-2xl border flex flex-col items-center justify-center transition p-0.5 sm:p-1 text-xs touch-target ${cellStyle}`}
+              className={`w-full min-w-0 min-h-[42px] h-11 sm:h-13 rounded-lg sm:rounded-2xl border flex flex-col items-center justify-center transition p-0.5 sm:p-1 text-xs ${cellStyle}`}
             >
-              <span className="font-bold text-xs sm:text-sm leading-none">{day}</span>
+              <span className="font-bold text-[11px] sm:text-sm leading-none">{day}</span>
               {badge}
             </button>
           );
@@ -281,9 +281,9 @@ const AvailabilityCalendar = ({
 
       {/* Booked Date Detail Modal (For Vendor View) */}
       {activeDateModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-gray-100 space-y-4 animate-scale-up">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[60] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-md w-full shadow-2xl border border-gray-100 space-y-4 animate-scale-up my-auto max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
               <span
                 className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
                   activeDateModal.detail.bookingType === "Offline"
@@ -296,7 +296,8 @@ const AvailabilityCalendar = ({
 
               <button
                 onClick={() => setActiveDateModal(null)}
-                className="text-gray-400 hover:text-gray-600 text-xl font-bold"
+                className="text-gray-400 hover:text-gray-600 text-xl font-bold min-h-[36px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-gray-100 cursor-pointer"
+                aria-label="Close details"
               >
                 ✕
               </button>

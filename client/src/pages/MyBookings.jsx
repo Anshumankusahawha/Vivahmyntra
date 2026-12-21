@@ -147,7 +147,7 @@ const MyBookings = () => {
             ))}
           </div>
         ) : filteredBookings.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center max-w-md mx-auto shadow-sm border border-[#E8D5B5]/60 my-8">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center max-w-md mx-auto shadow-sm border border-[#E8D5B5]/60 my-6 sm:my-8">
             <FaCalendarAlt className="text-5xl text-[#C9A45C] mx-auto mb-4" />
             <h3 className="text-xl font-bold font-heading text-[#3B101D] mb-2">
               No {statusFilter !== "All" ? statusFilter : ""} Bookings Found
@@ -228,7 +228,7 @@ const MyBookings = () => {
                         <h3 className="text-lg sm:text-xl font-bold font-heading text-[#3B101D] mt-1.5 sm:mt-2">
                           {booking.service?.title || "Wedding Service"}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#252126]/70 mt-1 flex items-center gap-1.5 truncate">
+                        <p className="text-xs sm:text-sm text-[#252126]/70 mt-1 flex items-center gap-1.5 flex-wrap">
                           <FaUser className="text-[#C9A45C] shrink-0" /> Vendor: <strong>{booking.vendor?.name || "Verified Vendor"}</strong> {booking.vendor?.phone ? `(${booking.vendor.phone})` : ""}
                         </p>
                         <p className="text-xs sm:text-sm text-[#252126]/80 mt-1 flex items-center gap-1.5 font-medium">
@@ -321,8 +321,8 @@ const MyBookings = () => {
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {booking.selectedOptions.map((opt, idx) => (
-                            <div key={idx} className="bg-white p-2 rounded-xl border border-[#E8D5B5]/60 flex items-center justify-between font-medium">
-                              <span className="text-[#252126] font-semibold flex items-center gap-1.5 truncate">
+                            <div key={idx} className="bg-white p-2 rounded-xl border border-[#E8D5B5]/60 flex items-center justify-between gap-2 font-medium">
+                              <span className="text-[#252126] font-semibold flex items-center gap-1.5 min-w-0 truncate">
                                 <FaCheckCircle className="text-emerald-600 text-xs shrink-0" /> {opt.name}
                               </span>
                               <span className="text-[#641B2E] font-bold shrink-0">+₹{Number(opt.price).toLocaleString("en-IN")}</span>

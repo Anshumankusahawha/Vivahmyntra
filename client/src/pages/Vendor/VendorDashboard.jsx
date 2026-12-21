@@ -135,41 +135,41 @@ const VendorDashboard = () => {
       </div>
 
       {/* Quick Actions Grid (Top priority for first-time vendors) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 mb-6">
         <Link
           to="/vendor/add-service"
-          className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group"
+          className="bg-white rounded-2xl p-3 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group min-w-0"
         >
-          <FaPlusCircle className="text-2xl text-[#641B2E] mb-2 group-hover:scale-105 transition-subtle" />
-          <h3 className="text-sm sm:text-base font-bold font-heading text-[#3B101D]">Add New Service</h3>
-          <p className="text-[#252126]/65 text-[11px] sm:text-xs mt-0.5">Publish packages & photos</p>
+          <FaPlusCircle className="text-xl sm:text-2xl text-[#641B2E] mb-2 group-hover:scale-105 transition-subtle" />
+          <h3 className="text-xs sm:text-base font-bold font-heading text-[#3B101D] leading-snug">Add New Service</h3>
+          <p className="text-[#252126]/65 text-[10.5px] sm:text-xs mt-0.5 leading-snug">Publish packages & photos</p>
         </Link>
 
         <Link
           to="/vendor/services"
-          className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group"
+          className="bg-white rounded-2xl p-3 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group min-w-0"
         >
-          <FaList className="text-2xl text-[#C9A45C] mb-2 group-hover:scale-105 transition-subtle" />
-          <h3 className="text-sm sm:text-base font-bold font-heading text-[#3B101D]">Manage Services</h3>
-          <p className="text-[#252126]/65 text-[11px] sm:text-xs mt-0.5">Edit prices & add-ons</p>
+          <FaList className="text-xl sm:text-2xl text-[#C9A45C] mb-2 group-hover:scale-105 transition-subtle" />
+          <h3 className="text-xs sm:text-base font-bold font-heading text-[#3B101D] leading-snug">Manage Services</h3>
+          <p className="text-[#252126]/65 text-[10.5px] sm:text-xs mt-0.5 leading-snug">Edit prices & add-ons</p>
         </Link>
 
         <Link
           to="/vendor/bookings"
-          className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group"
+          className="bg-white rounded-2xl p-3 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group min-w-0"
         >
-          <FaCalendarCheck className="text-2xl text-[#641B2E] mb-2 group-hover:scale-105 transition-subtle" />
-          <h3 className="text-sm sm:text-base font-bold font-heading text-[#3B101D]">Booking Requests</h3>
-          <p className="text-[#252126]/65 text-[11px] sm:text-xs mt-0.5">Accept or reject requests</p>
+          <FaCalendarCheck className="text-xl sm:text-2xl text-[#641B2E] mb-2 group-hover:scale-105 transition-subtle" />
+          <h3 className="text-xs sm:text-base font-bold font-heading text-[#3B101D] leading-snug">Booking Requests</h3>
+          <p className="text-[#252126]/65 text-[10.5px] sm:text-xs mt-0.5 leading-snug">Accept or reject requests</p>
         </Link>
 
         <a
           href="#availability"
-          className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group"
+          className="bg-white rounded-2xl p-3 sm:p-5 shadow-sm border border-[#E8D5B5]/70 hover:shadow-md hover:border-[#C9A45C] transition-subtle group min-w-0"
         >
-          <FaClock className="text-2xl text-[#C9A45C] mb-2 group-hover:scale-105 transition-subtle" />
-          <h3 className="text-sm sm:text-base font-bold font-heading text-[#3B101D]">Manage Availability</h3>
-          <p className="text-[#252126]/65 text-[11px] sm:text-xs mt-0.5">Block offline dates</p>
+          <FaClock className="text-xl sm:text-2xl text-[#C9A45C] mb-2 group-hover:scale-105 transition-subtle" />
+          <h3 className="text-xs sm:text-base font-bold font-heading text-[#3B101D] leading-snug">Manage Availability</h3>
+          <p className="text-[#252126]/65 text-[10.5px] sm:text-xs mt-0.5 leading-snug">Block offline dates</p>
         </a>
       </div>
 
@@ -337,7 +337,7 @@ const VendorDashboard = () => {
       {/* Recharts Analytics Visualization Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-6 sm:mb-8">
         {/* Monthly Performance Chart */}
-        <div className="lg:col-span-8 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-sm border border-[#E8D5B5]/60">
+        <div className="lg:col-span-8 min-w-0 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-sm border border-[#E8D5B5]/60">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
             <div>
               <h3 className="text-base sm:text-lg font-bold font-heading text-[#3B101D] flex items-center gap-2">
@@ -363,7 +363,7 @@ const VendorDashboard = () => {
         </div>
 
         {/* Status Distribution Pie Chart */}
-        <div className="lg:col-span-4 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
+        <div className="lg:col-span-4 min-w-0 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1">Status Breakdown</h3>
             <p className="text-xs text-gray-500 mb-4">Distribution of all booking requests</p>
@@ -405,7 +405,7 @@ const VendorDashboard = () => {
 
       {/* Manage Availability Calendar & Offline Bookings */}
       <div id="availability" className="mb-6 sm:mb-8 scroll-mt-24">
-        <div className="flex items-center justify-between mb-3 sm:mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 sm:mb-4">
           <div>
             <h3 className="text-lg sm:text-xl font-bold font-heading text-[#3B101D] flex items-center gap-2">
               <FaCalendarCheck className="text-[#641B2E]" /> Manage Availability & Offline Dates

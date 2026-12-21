@@ -154,12 +154,12 @@ const Home = () => {
           {/* Integrated Luxury Search Bar */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-8 sm:mt-10 max-w-4xl mx-auto bg-white/95 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] text-[#252126] border border-[#E8D5B5] grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-2.5 items-center text-left"
+            className="mt-8 sm:mt-10 max-w-4xl mx-auto bg-white/95 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] text-[#252126] border border-[#E8D5B5] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-center text-left"
           >
             {/* Keyword Input */}
-            <div className="md:col-span-4 flex items-center px-3 sm:px-3.5 py-2 border-b md:border-b-0 md:border-r border-gray-200">
+            <div className="lg:col-span-4 flex items-center px-3 sm:px-3.5 py-2 border-b md:border-r lg:border-b-0 border-gray-200 min-w-0">
               <FaSearch className="text-[#641B2E] text-base mr-3 shrink-0" />
-              <div className="w-full">
+              <div className="w-full min-w-0">
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Service or Venue</label>
                 <input
                   type="text"
@@ -172,9 +172,9 @@ const Home = () => {
             </div>
 
             {/* Category Selector */}
-            <div className="md:col-span-3 flex items-center px-3 sm:px-3.5 py-2 border-b md:border-b-0 md:border-r border-gray-200">
+            <div className="lg:col-span-3 flex items-center px-3 sm:px-3.5 py-2 border-b lg:border-b-0 lg:border-r border-gray-200 min-w-0">
               <FaLayerGroup className="text-[#641B2E] text-base mr-3 shrink-0" />
-              <div className="w-full">
+              <div className="w-full min-w-0">
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Category</label>
                 <select
                   value={selectedCategory}
@@ -192,9 +192,9 @@ const Home = () => {
             </div>
 
             {/* City Input */}
-            <div className="md:col-span-3 flex items-center px-3 sm:px-3.5 py-2">
+            <div className="lg:col-span-3 flex items-center px-3 sm:px-3.5 py-2 border-b md:border-b-0 md:border-r lg:border-r-0 border-gray-200 min-w-0">
               <FaMapMarkerAlt className="text-[#641B2E] text-base mr-3 shrink-0" />
-              <div className="w-full">
+              <div className="w-full min-w-0">
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Location</label>
                 <input
                   type="text"
@@ -207,10 +207,10 @@ const Home = () => {
             </div>
 
             {/* Submit Button */}
-            <div className="md:col-span-2">
+            <div className="lg:col-span-2">
               <button
                 type="submit"
-                className="w-full bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-xs text-xs sm:text-sm flex items-center justify-center gap-2 border border-[#C9A45C]/40 cursor-pointer"
+                className="w-full bg-[#641B2E] hover:bg-[#3B101D] text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-xs text-xs sm:text-sm flex items-center justify-center gap-2 border border-[#C9A45C]/40 cursor-pointer min-h-[44px]"
               >
                 Search <FaArrowRight className="text-xs text-[#C9A45C]" />
               </button>

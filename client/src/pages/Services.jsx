@@ -269,22 +269,22 @@ const Services = () => {
               </select>
             </div>
 
-            <div className="lg:col-span-3 flex items-center gap-2">
+            <div className="lg:col-span-3 flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setShowAdvancedFilters((v) => !v)}
-                className="flex-1 bg-white hover:bg-white/80 text-[#641B2E] font-semibold py-2 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer border border-[#C9A45C]/60 min-h-[42px]"
+                className="flex-1 min-w-[140px] bg-white hover:bg-white/80 text-[#641B2E] font-semibold py-2 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer border border-[#C9A45C]/60 min-h-[42px] whitespace-nowrap"
               >
-                <FaFilter className="text-[#C9A45C]" />
+                <FaFilter className="text-[#C9A45C] shrink-0" />
                 More Filters {advancedFilterCount > 0 ? `(${advancedFilterCount})` : ""}
-                {showAdvancedFilters ? <FaChevronUp className="text-[10px]" /> : <FaChevronDown className="text-[10px]" />}
+                {showAdvancedFilters ? <FaChevronUp className="text-[10px] shrink-0" /> : <FaChevronDown className="text-[10px] shrink-0" />}
               </button>
 
               {(search || category !== "All" || eventDate || advancedFilterCount > 0) && (
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="px-3 py-2 text-gray-600 hover:text-[#641B2E] bg-white hover:bg-[#FFF8ED] border border-[#E8D5B5] rounded-xl transition cursor-pointer min-h-[42px] flex items-center justify-center gap-1 text-xs font-semibold"
+                  className="px-3 py-2 text-gray-600 hover:text-[#641B2E] bg-white hover:bg-[#FFF8ED] border border-[#E8D5B5] rounded-xl transition cursor-pointer min-h-[42px] flex items-center justify-center gap-1 text-xs font-semibold shrink-0"
                   title="Reset All Filters"
                   aria-label="Reset All Filters"
                 >

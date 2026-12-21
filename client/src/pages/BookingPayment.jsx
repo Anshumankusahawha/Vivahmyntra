@@ -335,8 +335,8 @@ const BookingPayment = () => {
                       <span className="inline-flex items-center gap-1 font-mono">
                         <FaHashtag className="text-[#C9A45C]" /> {bookingRef}
                       </span>
-                      <span className="opacity-60">•</span>
-                      <span className="font-mono text-[11px] opacity-80">ID: {booking._id}</span>
+                      <span className="opacity-60 hidden sm:inline">•</span>
+                      <span className="font-mono text-[11px] opacity-80 break-all">ID: {booking._id}</span>
                     </p>
                   </div>
 
@@ -542,31 +542,31 @@ const BookingPayment = () => {
                       <h3 className="font-bold text-sm font-heading text-[#641B2E]">
                         Submitted Transaction Details
                       </h3>
-                      <div className="flex justify-between border-b border-[#E8D5B5]/60 pb-2">
+                      <div className="flex flex-wrap justify-between gap-2 border-b border-[#E8D5B5]/60 pb-2">
                         <span className="text-[#252126]/60">Booking Reference:</span>
-                        <span className="font-mono font-bold text-[#3B101D]">{bookingRef}</span>
+                        <span className="font-mono font-bold text-[#3B101D] break-all">{bookingRef}</span>
                       </div>
                       {hasCouponApplied && (
                         <>
-                          <div className="flex justify-between border-b border-[#E8D5B5]/60 pb-2">
+                          <div className="flex flex-wrap justify-between gap-2 border-b border-[#E8D5B5]/60 pb-2">
                             <span className="text-[#252126]/60">Original Advance:</span>
                             <span className="font-semibold text-[#252126]">₹{originalAdvanceAmount.toLocaleString("en-IN")}</span>
                           </div>
-                          <div className="flex justify-between border-b border-[#E8D5B5]/60 pb-2">
+                          <div className="flex flex-wrap justify-between gap-2 border-b border-[#E8D5B5]/60 pb-2">
                             <span className="text-[#252126]/60">Coupon ({appliedCouponCode}):</span>
                             <span className="font-bold text-emerald-700">−₹{couponDiscount.toLocaleString("en-IN")} ({couponStatus})</span>
                           </div>
                         </>
                       )}
-                      <div className="flex justify-between border-b border-[#E8D5B5]/60 pb-2">
+                      <div className="flex flex-wrap justify-between gap-2 border-b border-[#E8D5B5]/60 pb-2">
                         <span className="text-[#252126]/60">Amount Paid:</span>
                         <span className="font-bold text-[#641B2E]">₹{advanceAmount.toLocaleString("en-IN")}</span>
                       </div>
-                      <div className="flex justify-between border-b border-[#E8D5B5]/60 pb-2">
+                      <div className="flex flex-wrap justify-between gap-2 border-b border-[#E8D5B5]/60 pb-2">
                         <span className="text-[#252126]/60">UTR Number:</span>
-                        <span className="font-mono font-bold text-[#252126]">{payment.utrNumber}</span>
+                        <span className="font-mono font-bold text-[#252126] break-all">{payment.utrNumber}</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex flex-wrap justify-between gap-2">
                         <span className="text-[#252126]/60">Submitted At:</span>
                         <span className="font-medium text-[#252126]">
                           {new Date(payment.submittedAt || payment.createdAt).toLocaleString("en-IN")}
@@ -734,9 +734,9 @@ const BookingPayment = () => {
                   {/* Left: Manual UPI QR Code & Details */}
                   <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#E8D5B5] shadow-sm flex flex-col justify-between space-y-5">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span className="text-[11px] font-bold uppercase tracking-widest text-[#641B2E] bg-[#FFF8ED] border border-[#C9A45C]/40 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
-                          <FaQrcode className="text-[#C9A45C]" /> Step 1: Pay via UPI QR
+                          <FaQrcode className="text-[#C9A45C] shrink-0" /> Step 1: Pay via UPI QR
                         </span>
                         <span className="text-xs font-bold text-[#641B2E]">
                           Pay Exactly ₹{advanceAmount.toLocaleString("en-IN")}
@@ -762,7 +762,7 @@ const BookingPayment = () => {
 
                       {/* Actual UPI QR Image */}
                       <div className="mt-5 flex flex-col items-center">
-                        <div className="relative p-3 sm:p-4 bg-white rounded-2xl border-2 border-[#641B2E]/20 shadow-md w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 max-w-full flex items-center justify-center overflow-hidden">
+                        <div className="relative p-3 sm:p-4 bg-white rounded-2xl border-2 border-[#641B2E]/20 shadow-md w-full max-w-[224px] aspect-square sm:max-w-[256px] md:max-w-[288px] flex items-center justify-center overflow-hidden">
                           {qrLoading && !qrLoadError && (
                             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#FFF8ED]/80 text-xs text-[#641B2E] font-medium gap-2 p-4">
                               <div className="w-8 h-8 border-2 border-[#C9A45C] border-t-[#641B2E] rounded-full animate-spin" />
@@ -866,12 +866,12 @@ const BookingPayment = () => {
 
                     {/* Mini Reference Box */}
                     <div className="bg-[#FFF8ED]/70 border border-[#E8D5B5] rounded-xl p-3.5 mb-4 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
                           <span className="text-[#252126]/60 block">Booking ID</span>
-                          <span className="font-mono font-bold text-[#3B101D]">{bookingRef}</span>
+                          <span className="font-mono font-bold text-[#3B101D] break-all">{bookingRef}</span>
                         </div>
-                        <div className="text-right">
+                        <div className="text-left sm:text-right">
                           <span className="text-[#252126]/60 block">
                             {hasCouponApplied ? "Final Advance Payable" : "Payable Amount"}
                           </span>
@@ -881,7 +881,7 @@ const BookingPayment = () => {
                         </div>
                       </div>
                       {hasCouponApplied && (
-                        <div className="pt-2 border-t border-[#E8D5B5]/70 flex items-center justify-between text-[11px] text-emerald-800">
+                        <div className="pt-2 border-t border-[#E8D5B5]/70 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-emerald-800">
                           <span>
                             Original Advance: <strong>₹{originalAdvanceAmount.toLocaleString("en-IN")}</strong>
                           </span>

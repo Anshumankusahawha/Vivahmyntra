@@ -91,7 +91,7 @@ const NotificationDropdown = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-[-10px] sm:right-0 mt-3 w-[calc(100vw-32px)] max-w-sm sm:w-96 bg-white rounded-2xl shadow-2xl border border-stone-200/80 z-50 overflow-hidden font-body">
+        <div className="fixed inset-x-3 top-16 sm:inset-x-auto sm:absolute sm:top-auto sm:right-0 sm:mt-3 sm:w-96 max-w-none sm:max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-stone-200/80 z-[65] overflow-hidden font-body">
           <div className="flex items-center justify-between px-5 py-4 bg-[#FFF8ED] border-b border-[#C9A45C]/30">
             <div className="flex items-center gap-2">
               <h3 className="font-heading font-black text-stone-900 text-sm sm:text-base">Notifications</h3>

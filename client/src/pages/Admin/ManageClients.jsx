@@ -378,30 +378,31 @@ const ManageClients = () => {
 
       {/* 4. CLIENT DETAILS & BOOKINGS MODAL */}
       {selectedClient && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between border-b border-slate-100 pb-4 mb-4">
-              <div>
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[92vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+              <div className="min-w-0">
                 <span className="text-[10px] font-black uppercase text-[#641B2E] bg-[#FFF8ED] px-2.5 py-0.5 rounded-full border border-[#C9A45C]/30">
                   Client Profile
                 </span>
-                <h3 className="text-xl font-heading font-black text-slate-900 mt-1">{selectedClient.name}</h3>
-                <p className="text-xs text-slate-500 font-mono mt-0.5">ID: {selectedClient._id}</p>
+                <h3 className="text-lg sm:text-xl font-heading font-black text-slate-900 mt-1 break-words">{selectedClient.name}</h3>
+                <p className="text-xs text-slate-500 font-mono mt-0.5 break-all">ID: {selectedClient._id}</p>
               </div>
               <button
                 onClick={() => setSelectedClient(null)}
-                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer"
+                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer shrink-0"
+                aria-label="Close modal"
               >
                 <FaTimes />
               </button>
             </div>
 
             {/* Profile Info Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-100">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-xs bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-100">
+              <div className="min-w-0">
                 <span className="text-slate-400 uppercase font-bold text-[10px] block">Email Address</span>
-                <span className="font-semibold text-slate-800 flex items-center gap-1.5 mt-0.5">
-                  <FaEnvelope className="text-slate-400" /> {selectedClient.email}
+                <span className="font-semibold text-slate-800 flex items-center gap-1.5 mt-0.5 break-all">
+                  <FaEnvelope className="text-slate-400 shrink-0" /> {selectedClient.email}
                 </span>
               </div>
               <div>
@@ -440,15 +441,15 @@ const ManageClients = () => {
                   {clientBookings.map((b) => (
                     <div
                       key={b._id}
-                      className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between text-xs"
+                      className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                     >
-                      <div>
-                        <span className="font-bold text-slate-900 block">{b.service?.title || "Wedding Service"}</span>
+                      <div className="min-w-0">
+                        <span className="font-bold text-slate-900 block break-words">{b.service?.title || "Wedding Service"}</span>
                         <span className="text-slate-500 text-[11px]">
                           Vendor: {b.vendor?.businessName || b.vendor?.name || "N/A"} • Event: {new Date(b.eventDate).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="text-right">
+                      <div className="sm:text-right flex sm:block items-center justify-between gap-2 shrink-0">
                         <span className="font-bold text-[#641B2E] block">₹{Number(b.totalAmount || 0).toLocaleString("en-IN")}</span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
                           {b.status}
@@ -475,8 +476,8 @@ const ManageClients = () => {
 
       {/* 5. BLOCK REASON MODAL */}
       {blockModalClient && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl relative border border-slate-100 my-auto max-h-[92vh] overflow-y-auto">
             <h3 className="text-lg font-black text-rose-700 flex items-center gap-2">
               <FaBan /> Block Client Account
             </h3>

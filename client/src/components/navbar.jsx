@@ -86,7 +86,7 @@ const Navbar = () => {
   return (
     <>
       <nav className="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-[#E8D5B5]/60 shadow-[0_2px_12px_rgba(59,16,29,0.04)] font-body transition-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -97,7 +97,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-5 lg:gap-7 text-[13.5px] font-medium text-[#252126] whitespace-nowrap">
+          <ul className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] font-medium text-[#252126] whitespace-nowrap">
             {navLinks.map((link) => {
               const active = location.pathname === link.path;
               return (
@@ -216,7 +216,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-2xl text-[#641B2E] focus:outline-none p-2 rounded-xl hover:bg-[#FFF8ED] transition touch-target"
+            className="lg:hidden text-2xl text-[#641B2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C] p-2 rounded-xl hover:bg-[#FFF8ED] transition touch-target shrink-0"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
@@ -230,7 +230,7 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 md:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[55] lg:hidden transition-opacity duration-300"
           aria-hidden="true"
         />
       )}
@@ -239,9 +239,11 @@ const Navbar = () => {
       <div
         id="mobile-navigation-drawer"
         role="dialog"
+        aria-modal="true"
+        aria-hidden={!mobileMenuOpen}
         aria-label="Mobile Navigation"
-        className={`fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-[#FFF8ED] z-50 md:hidden shadow-2xl flex flex-col justify-between border-l border-[#E8D5B5] transform transition-transform duration-300 ease-in-out ${
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-[#FFF8ED] z-[60] lg:hidden shadow-2xl flex flex-col justify-between border-l border-[#E8D5B5] transform transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? "translate-x-0 visible pointer-events-auto" : "translate-x-full invisible pointer-events-none"
         }`}
       >
         <div className="overflow-y-auto p-5 space-y-4">
